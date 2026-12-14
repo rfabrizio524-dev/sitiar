@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sitiar | Páginas web para negocios de Córdoba</title>
+<meta name="description" content="Diseñamos, publicamos y mantenemos páginas web para comercios, profesionales y emprendimientos de Córdoba. Landings, webs institucionales y catálogos con WhatsApp integrado.">
+<meta property="og:title" content="Sitiar · Páginas web para tu negocio">
+<meta property="og:description" content="Tu negocio, con dirección propia en internet. Diseño, publicación y mantenimiento.">
+<meta name="theme-color" content="#2F3BD6">
+<meta property="og:image" content="og.png"> <!-- cuando tengas el dominio, cambialo por la dirección completa, ej: https://sitiar.com.ar/og.png -->
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tinta:#12153A;      /* texto y fondos oscuros */
+    --cobalto:#2F3BD6;    /* marca, botones */
+    --cobalto-hondo:#1E2799;
+    --durazno:#FFB59A;    /* acento cálido */
+    --niebla:#F3F4FA;     /* fondo alternativo */
+    --gris:#5B6078;       /* texto secundario */
+    --linea:#DADCEA;
+    --lavanda:#E4E2FF;
+    --menta:#4CC9A4;
+    --menta-clara:#DDF5EC;
+    --sol:#FFD25E;
+    --sol-claro:#FFF3CC;
+    --durazno-claro:#FFE6DC;
+    --blanco:#FFFFFF;
+    --f:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--f);font-optical-sizing:auto;color:var(--tinta);background:var(--blanco);font-size:1.0625rem;line-height:1.6}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--cobalto);outline-offset:3px;border-radius:6px}
+  .envoltura{width:min(1160px,90%);margin-inline:auto}
+  .medida{max-width:60ch}
+
+  /* Tipografía */
+  h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.05}
+  h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800;letter-spacing:-.035em}
+  h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+  h3{font-size:1.45rem;letter-spacing:-.01em;line-height:1.2}
+  .entrada{font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--gris);line-height:1.55}
+
+  /* Botones */
+  .boton{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:600;font-size:1.05rem;text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:16px 26px;transition:background .2s,transform .2s}
+  .boton svg{width:20px;height:20px;flex-shrink:0}
+  .boton-principal{background:var(--cobalto);color:#fff}
+  .boton-principal:hover{background:var(--cobalto-hondo)}
+  .boton-texto{padding-inline:6px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+  .boton-texto:hover{color:var(--cobalto)}
+  .boton:active{transform:scale(.98)}
+
+  /* Encabezado */
+  .encabezado{position:sticky;top:0;z-index:40;background:rgba(228,226,255,.9);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+  .encabezado.con-borde{border-bottom-color:var(--linea)}
+  .barra{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-size:1.7rem;font-weight:800;letter-spacing:-.05em;text-decoration:none;display:inline-flex;align-items:baseline}
+  .logo .i{position:relative;display:inline-block}
+  .logo .punto{position:absolute;left:50%;top:.12em;width:.28em;height:.28em;transform:translateX(-50%);background:var(--cobalto);border-radius:50% 50% 50% 0;rotate:-45deg}
+  .logo .sin-punto{color:inherit}
+  .navegacion{display:flex;align-items:center;gap:30px}
+  .navegacion a{text-decoration:none;font-weight:500;color:var(--gris)}
+  .navegacion a:hover{color:var(--tinta)}
+  .navegacion .boton{padding:11px 20px;font-size:.98rem;color:#fff}
+  @media(max-width:860px){.navegacion .enlace{display:none}}
+
+  /* Portada */
+  .portada{background:var(--lavanda);padding:clamp(48px,8vw,104px) 0 clamp(64px,9vw,120px)}
+  .portada .envoltura{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,80px);align-items:center}
+  .portada h1{margin-bottom:26px}
+  .portada .entrada{margin-bottom:36px;max-width:34ch}
+  .acciones{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  @media(max-width:900px){.portada .envoltura{grid-template-columns:1fr}}
+
+  /* Navegador ilustrado (el elemento protagonista) */
+  .navegador{background:var(--blanco);border:1.5px solid var(--tinta);border-radius:22px;overflow:hidden;box-shadow:14px 14px 0 var(--durazno)}
+  .navegador-barra{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1.5px solid var(--tinta);background:var(--niebla)}
+  .luces{display:flex;gap:6px}
+  .luces i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--tinta)}
+  .direccion{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--blanco);border:1.5px solid var(--tinta);border-radius:999px;padding:8px 14px;font-weight:600;font-size:clamp(.95rem,1.6vw,1.1rem);white-space:nowrap;overflow:hidden}
+  .direccion svg{width:15px;height:15px;flex-shrink:0;color:#1a8f4c}
+  .escrito{overflow:hidden;text-overflow:clip}
+  .cursor{display:inline-block;width:2px;height:1.15em;background:var(--cobalto);margin-left:1px;vertical-align:-.2em;animation:parpadeo 1s steps(1) infinite}
+  @keyframes parpadeo{50%{opacity:0}}
+  .mini{padding:22px;display:grid;gap:14px;transition:opacity .35s}
+  .mini.cambiando{opacity:0}
+  .mini-portada{border-radius:14px;padding:26px 22px;color:#fff;background:var(--mini-color,#2F3BD6);transition:background .5s}
+  .mini-portada small{display:block;opacity:.85;font-size:.85rem;margin-bottom:4px}
+  .mini-portada strong{display:block;font-size:clamp(1.4rem,2.6vw,1.9rem);letter-spacing:-.02em;line-height:1.1;margin-bottom:16px}
+  .mini-wa{display:inline-flex;align-items:center;gap:7px;background:#25D366;color:#fff;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:999px}
+  .mini-wa svg{width:15px;height:15px}
+  .mini-filas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .mini-filas span{height:64px;border-radius:10px;background:var(--niebla);border:1px solid var(--linea)}
+  .mini-lineas{display:grid;gap:7px}
+  .mini-lineas span{height:9px;border-radius:9px;background:var(--linea)}
+  .mini-lineas span:nth-child(2){width:78%}
+  .mini-lineas span:nth-child(3){width:55%}
+
+  /* Secciones */
+  .seccion{padding:clamp(72px,10vw,128px) 0}
+  .seccion-cabeza{display:grid;grid-template-columns:1fr 1fr;gap:28px 60px;align-items:end;margin-bottom:clamp(40px,6vw,64px)}
+  .seccion-cabeza p{color:var(--gris)}
+  @media(max-width:820px){.seccion-cabeza{grid-template-columns:1fr}}
+
+  /* Tipos de sitio */
+  .tipos{display:grid;border-top:1.5px solid var(--tinta)}
+  .tipo{display:grid;grid-template-columns:220px 1fr auto;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,4vw,40px) 0;border-bottom:1px solid var(--linea)}
+  .tipo:last-child{border-bottom:1.5px solid var(--tinta)}
+  .tipo p{color:var(--gris);max-width:52ch;margin-top:8px}
+  .precio{text-align:right;white-space:nowrap}
+  .precio small{display:block;color:var(--gris);font-size:.9rem}
+  .precio strong{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em}
+  @media(max-width:760px){
+    .tipo{grid-template-columns:1fr}
+    .precio{text-align:left}
+  }
+  /* Bocetos de cada tipo, dibujados con CSS */
+  .boceto{aspect-ratio:4/3;border:1.5px solid var(--tinta);border-radius:14px;background:var(--blanco);padding:12px;display:grid;gap:7px;align-content:start;max-width:220px}
+  .boceto b{display:block;border-radius:6px;background:var(--niebla)}
+  .boceto .alto{height:44px;background:var(--cobalto)}
+  .tipo:nth-child(2) .boceto .alto,.tipo:nth-child(2) .boceto .pestanas i:first-child{background:var(--menta)}
+  .tipo:nth-child(3) .boceto .linea.corta{background:var(--sol)}
+  .tipo:nth-child(1) .boceto{background:var(--lavanda)}
+  .tipo:nth-child(2) .boceto{background:var(--menta-clara)}
+  .tipo:nth-child(3) .boceto{background:var(--sol-claro)}
+  .boceto .fila i{background:#fff}
+  .boceto .linea{height:7px;background:var(--linea)}
+  .boceto .corta{width:60%}
+  .boceto .fila{display:grid;gap:6px;background:none}
+  .boceto .fila i{display:block;border-radius:5px;background:var(--niebla);border:1px solid var(--linea)}
+  .boceto .f2{grid-template-columns:1fr 1fr}.boceto .f2 i{height:30px}
+  .boceto .f3{grid-template-columns:repeat(3,1fr)}.boceto .f3 i{height:34px}
+  .boceto .pestanas{display:flex;gap:5px;background:none}
+  .boceto .pestanas i{display:block;height:7px;flex:1;border-radius:4px;background:var(--tinta);opacity:.8}
+  .boceto .pestanas i:first-child{background:var(--cobalto);opacity:1}
+  .boceto .f3.producto i{height:40px;position:relative}
+  .boceto .f3.producto i::after{content:"";position:absolute;left:5px;right:12px;bottom:5px;height:5px;border-radius:3px;background:var(--durazno)}
+
+  /* Mantenimiento */
+  .mantenimiento{background:var(--durazno);border-radius:clamp(24px,4vw,40px);padding:clamp(36px,6vw,72px);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+  .mantenimiento h2{margin-bottom:18px}
+  .mantenimiento .entrada{color:var(--tinta);opacity:.85}
+  .mantenimiento .precio{text-align:left;margin-top:28px}
+  .mantenimiento .precio small{color:var(--tinta);opacity:.75}
+  .incluye{list-style:none;display:grid;gap:0}
+  .incluye li{display:flex;gap:14px;padding:15px 0;border-bottom:1.5px solid rgba(18,21,58,.18);font-weight:500}
+  .incluye li:last-child{border-bottom:0}
+  .incluye svg{width:22px;height:22px;flex-shrink:0;margin-top:2px}
+  @media(max-width:860px){.mantenimiento{grid-template-columns:1fr}}
+
+  /* Proceso */
+  .alterna{background:var(--niebla)}
+  .pasos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,36px);counter-reset:paso}
+  .paso{counter-increment:paso;border-top:1.5px solid rgba(255,255,255,.35);padding-top:22px}
+  .paso::before{content:counter(paso);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--durazno);color:var(--tinta);font-weight:700;margin-bottom:22px}
+  .paso:nth-child(2)::before{background:var(--sol)}
+  .paso:nth-child(3)::before{background:var(--menta)}
+  .paso:nth-child(4)::before{background:#fff}
+  .proceso{background:var(--cobalto);color:#fff}
+  .proceso .entrada,.proceso .paso p{color:rgba(255,255,255,.8)}
+  .paso h3{margin-bottom:10px}
+  .paso p{color:var(--gris)}
+  @media(max-width:900px){.pasos{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.pasos{grid-template-columns:1fr}}
+
+  /* Lo que trae cada página */
+  .trae{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,48px) clamp(24px,4vw,56px)}
+  .trae h3{font-size:1.2rem;margin:14px 0 8px}
+  .trae p{color:var(--gris)}
+  .icono{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--niebla);color:var(--cobalto)}
+  .icono svg{width:24px;height:24px}
+  .trae > div:nth-child(1) .icono,.trae > div:nth-child(6) .icono{background:var(--lavanda);color:var(--cobalto)}
+  .trae > div:nth-child(2) .icono{background:var(--menta-clara);color:#14845F}
+  .trae > div:nth-child(3) .icono,.trae > div:nth-child(5) .icono{background:var(--durazno-claro);color:#C2512B}
+  .trae > div:nth-child(4) .icono{background:var(--sol-claro);color:#9A6E00}
+  @media(max-width:900px){.trae{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.trae{grid-template-columns:1fr}}
+
+  /* Preguntas */
+  .preguntas{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(32px,6vw,80px);align-items:start}
+  .lista-preguntas{border-top:1.5px solid var(--tinta)}
+  details{border-bottom:1px solid var(--linea)}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:1.2rem;font-weight:600;letter-spacing:-.01em}
+  summary::-webkit-details-marker{display:none}
+  summary .mas{flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--tinta);display:grid;place-items:center;transition:transform .25s,background .25s,color .25s}
+  summary .mas svg{width:14px;height:14px}
+  details[open] summary .mas{transform:rotate(45deg);background:var(--tinta);color:#fff}
+  details{border-bottom-color:rgba(18,21,58,.15)}
+  details p{color:#3E4560;padding:0 52px 26px 0;max-width:60ch}
+  @media(max-width:820px){.preguntas{grid-template-columns:1fr}}
+
+  /* Cierre */
+  .cierre{background:var(--tinta);color:#fff;padding:clamp(80px,11vw,140px) 0}
+  .cierre .envoltura{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,88px);align-items:center}
+  .cierre h2{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800;letter-spacing:-.035em;margin-bottom:24px}
+  .cierre .entrada{color:rgba(255,255,255,.72);margin-bottom:32px;max-width:40ch}
+  .numero{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em;text-decoration:none;display:inline-block;border-bottom:2px solid var(--durazno);padding-bottom:2px}
+  .numero:hover{color:var(--durazno)}
+  .formulario{background:#fff;color:var(--tinta);border-radius:28px;padding:clamp(26px,4vw,40px)}
+  .formulario h3{margin-bottom:6px}
+  .formulario > p{color:var(--gris);margin-bottom:24px;font-size:1rem}
+  .campo{margin-bottom:18px}
+  .campo label{display:block;font-weight:600;font-size:.95rem;margin-bottom:7px}
+  .campo input,.campo select,.campo textarea{width:100%;font:inherit;font-size:1rem;color:var(--tinta);padding:14px 16px;border:1.5px solid var(--linea);border-radius:14px;background:#fff;transition:border-color .2s}
+  .campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--cobalto)}
+  .campo textarea{min-height:96px;resize:vertical}
+  .formulario .boton{width:100%;justify-content:center;margin-top:6px}
+  @media(max-width:900px){.cierre .envoltura{grid-template-columns:1fr}}
+
+  /* Pie */
+  .pie{background:var(--tinta);color:rgba(255,255,255,.6);border-top:1px solid rgba(255,255,255,.12);padding:28px 0;font-size:.95rem}
+  .pie .envoltura{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .pie a{text-decoration:none}.pie a:hover{color:#fff}
+
+  /* WhatsApp flotante (solo celular) */
+  .flotante{position:fixed;right:16px;bottom:16px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:none;place-items:center;box-shadow:0 8px 24px rgba(18,21,58,.28)}
+  .flotante svg{width:30px;height:30px}
+  @media(max-width:860px){.flotante{display:grid}}
+
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="encabezado" id="encabezado">
+  <div class="envoltura barra">
+    <a href="#inicio" class="logo" aria-label="Sitiar, inicio">s<span class="i"><span class="punto"></span>ı</span>tiar</a>
+    <nav class="navegacion" aria-label="Principal">
+      <a class="enlace" href="#planes">Planes</a>
+      <a class="enlace" href="#como-trabajamos">Cómo trabajamos</a>
+      <a class="enlace" href="#preguntas">Preguntas</a>
+      <a class="boton boton-principal" data-wa href="#contacto">Escribinos</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- Portada -->
+  <section class="portada">
+    <div class="envoltura">
+      <div>
+        <h1>Tu negocio, con dirección propia en internet.</h1>
+        <p class="entrada">Diseñamos, publicamos y mantenemos páginas web para comercios, profesionales y emprendimientos de Córdoba. Vos atendés tu negocio; de la página nos ocupamos nosotros.</p>
+        <div class="acciones">
+          <a class="boton boton-principal" data-wa target="_blank" rel="noopener" href="#contacto">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>
+            Pedir presupuesto por WhatsApp
+          </a>
+          <a class="boton boton-texto" href="#planes">Ver planes y precios</a>
+        </div>
+      </div>
+
+      <div class="navegador" aria-hidden="true">
+        <div class="navegador-barra">
+          <div class="luces"><i></i><i></i><i></i></div>
+          <div class="direccion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <span class="escrito" id="escrito">tunegocio.com.ar</span><span class="cursor"></span>
+          </div>
+        </div>
+        <div class="mini" id="mini">
+          <div class="mini-portada" id="mini-portada">
+            <small id="mini-rubro">Tu rubro</small>
+            <strong id="mini-nombre">Tu negocio</strong>
+            <span class="mini-wa"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#ico-wa"/></svg>Escribinos</span>
+          </div>
+          <div class="mini-filas"><span></span><span></span><span></span></div>
+          <div class="mini-lineas"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planes -->
+  <section class="seccion" id="planes">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <h2>Una página a la medida de lo que vendés.</h2>
+        <p class="entrada">Todas se ven bien en el celular, cargan rápido y tienen tu WhatsApp a un toque. La landing y la web institucional tienen precio cerrado. El catálogo depende de cuántos productos tengas.</p>
+      </div>
+
+      <div class="tipos">
+        <article class="tipo">
+          <div class="boceto" aria-hidden="true">
+            <b class="alto"></b><b class="linea"></b><b class="linea corta"></b>
+            <b class="fila f2"><i></i><i></i></b>
+          </div>
+          <div>
+            <h3>Landing</h3>
+            <p>Una sola página con lo esencial: qué hacés, dónde estás, cómo contactarte. Ideal para arrancar o para un servicio puntual.</p>
+          </div>
+          <div class="precio"><strong>$150.000</strong></div>
+        </article>
+
+        <article class="tipo">
+          <div class="boceto" aria-hidden="true">
+            <b class="pestanas"><i></i><i></i><i></i><i></i></b>
+            <b class="alto"></b><b class="linea"></b>
+            <b class="fila f3"><i></i><i></i><i></i></b>
+          </div>
+          <div>
+            <h3>Web institucional</h3>
+            <p>Varias secciones para contar tu historia, tus servicios y tus trabajos. Para empresas y profesionales que necesitan transmitir trayectoria.</p>
+          </div>
+          <div class="precio"><strong>$250.000</strong></div>
+        </article>
+
+        <article class="tipo">
+          <div class="boceto" aria-hidden="true">
+            <b class="linea corta"></b>
+            <b class="fila f3 producto"><i></i><i></i><i></i></b>
+            <b class="fila f3 producto"><i></i><i></i><i></i></b>
+          </div>
+          <div>
+            <h3>Catálogo online</h3>
+            <p>Tus productos con fotos, descripción y precio. El cliente elige y te manda el pedido armado por WhatsApp.</p>
+          </div>
+          <div class="precio"><small>desde</small><strong>$400.000</strong></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mantenimiento -->
+  <section class="seccion" style="padding-top:0">
+    <div class="envoltura">
+      <div class="mantenimiento">
+        <div>
+          <h2>Y después de publicarla, la seguimos cuidando.</h2>
+          <p class="entrada">Con el abono de mantenimiento tu página nunca queda vieja. Nos mandás el cambio por WhatsApp y nosotros lo hacemos.</p>
+          <div class="precio"><small>abono mensual desde</small><strong>$20.000</strong></div>
+        </div>
+        <ul class="incluye">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Cambios de precios, textos y fotos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Productos nuevos en tu catálogo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Control de que la página esté siempre online</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Renovación del dominio a tiempo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Respuesta directa por WhatsApp</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <section class="seccion proceso" id="como-trabajamos">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <h2>De la charla a tu página publicada.</h2>
+        <p class="entrada">No necesitás saber nada de computación. Solo contarnos de tu negocio.</p>
+      </div>
+      <ol class="pasos">
+        <li class="paso">
+          <h3>Charlamos</h3>
+          <p>Por WhatsApp nos contás qué vendés, a quién y qué querés que la gente haga al entrar.</p>
+        </li>
+        <li class="paso">
+          <h3>Te mostramos la propuesta</h3>
+          <p>Armamos un primer diseño con tus colores y tu información, y lo ajustamos con vos.</p>
+        </li>
+        <li class="paso">
+          <h3>La publicamos</h3>
+          <p>Registramos tu dominio a tu nombre y dejamos la página online, lista para compartir.</p>
+        </li>
+        <li class="paso">
+          <h3>La mantenemos</h3>
+          <p>Si sumás el abono, cada cambio que necesites lo resolvemos nosotros.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Qué trae -->
+  <section class="seccion">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <h2>Lo que trae cada página.</h2>
+        <p class="entrada">Pensadas para que el cliente te encuentre, entienda lo que ofrecés y te escriba.</p>
+      </div>
+      <div class="trae">
+        <div>
+          <span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+          <h3>Hecha para el celular</h3>
+          <p>La mayoría de tus clientes te va a ver desde el teléfono. Diseñamos primero para esa pantalla.</p>
+        </div>
+        <div>
+          <span class="icono"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#ico-wa"/></svg></span>
+          <h3>WhatsApp a un toque</h3>
+          <p>Botones que abren el chat con un mensaje ya escrito, para que la consulta llegue sin vueltas.</p>
+        </div>
+        <div>
+          <span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <h3>Ubicación y horarios</h3>
+          <p>Mapa de Google, dirección y horarios de atención, para que te encuentren y sepan cuándo ir.</p>
+        </div>
+        <div>
+          <span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+          <h3>Dominio a tu nombre</h3>
+          <p>Tu dirección .com.ar o .com registrada a tu nombre. Es tuya, no nuestra.</p>
+        </div>
+        <div>
+          <span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+          <h3>Carga rápida</h3>
+          <p>Páginas livianas que abren al instante, incluso con datos móviles.</p>
+        </div>
+        <div>
+          <span class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+          <h3>Lista para Google</h3>
+          <p>Título, descripción y estructura preparados para que aparezcas cuando te buscan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="seccion" id="preguntas" style="background:var(--menta-clara)">
+    <div class="envoltura preguntas">
+      <h2>Preguntas frecuentes.</h2>
+      <div class="lista-preguntas">
+        <details>
+          <summary>¿Necesito saber de computación?<span class="mas"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <p>No. Nos pasás la información y las fotos por WhatsApp, y nosotros armamos todo. Si querés cambiar algo después, también nos lo pedís por ahí.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto tarda en estar lista?<span class="mas"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <p>Depende del tipo de página y de qué tan rápido tengamos tu información. Una landing suele estar en pocos días; un catálogo grande lleva más. Te damos el plazo junto con el presupuesto.</p>
+        </details>
+        <details>
+          <summary>¿El dominio y la página son míos?<span class="mas"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <p>Sí. El dominio se registra a tu nombre. Si algún día querés seguir con otra persona, te llevás todo.</p>
+        </details>
+        <details>
+          <summary>¿Tengo que pagar el mantenimiento sí o sí?<span class="mas"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <p>No, es opcional. Sin abono, cada cambio se presupuesta aparte. Con abono, los cambios del mes están incluidos y no tenés que pensar en nada.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre y contacto -->
+  <section class="cierre" id="contacto">
+    <div class="envoltura">
+      <div>
+        <h2>Contanos de tu negocio.</h2>
+        <p class="entrada">Te respondemos por WhatsApp con una idea de cómo podría ser tu página y cuánto saldría. Sin compromiso.</p>
+        <a class="numero" data-wa target="_blank" rel="noopener" href="#contacto">351 248-1282</a>
+      </div>
+      <form class="formulario" id="formulario">
+        <h3>Pedí tu presupuesto</h3>
+        <p>Al enviar se abre WhatsApp con tu consulta ya escrita.</p>
+        <div class="campo">
+          <label for="f-nombre">Tu nombre</label>
+          <input id="f-nombre" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="f-negocio">Tu negocio</label>
+          <input id="f-negocio" placeholder="Ej: panadería en barrio General Paz" required>
+        </div>
+        <div class="campo">
+          <label for="f-tipo">¿Qué necesitás?</label>
+          <select id="f-tipo">
+            <option>Todavía no sé, quiero asesoramiento</option>
+            <option>Landing</option>
+            <option>Web institucional</option>
+            <option>Catálogo online</option>
+            <option>Mantenimiento de una página que ya tengo</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-mensaje">Algo más que quieras contarnos <span style="font-weight:400;color:var(--gris)">(opcional)</span></label>
+          <textarea id="f-mensaje"></textarea>
+        </div>
+        <button class="boton boton-principal" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wa"/></svg>
+          Enviar por WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <span>© <span id="anio">2026</span> Sitiar. Páginas web en Córdoba, Argentina.</span>
+    <a data-wa target="_blank" rel="noopener" href="#contacto">WhatsApp 351 248-1282</a>
+  </div>
+</footer>
+
+<a class="flotante" data-wa target="_blank" rel="noopener" href="#contacto" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><use href="#ico-wa"/></svg>
+</a>
+
+<!-- Íconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36A9.4 9.4 0 0 1 2.6 12.05C2.6 6.84 6.84 2.6 12.06 2.6c2.52 0 4.89.98 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.45 9.45M20.1 4A11.3 11.3 0 0 0 12.05.67C5.78.67.67 5.78.67 12.05c0 2 .52 3.96 1.52 5.69L.57 23.67l6.07-1.59a11.36 11.36 0 0 0 5.41 1.38h.01c6.27 0 11.38-5.11 11.38-11.38 0-3.04-1.18-5.9-3.34-8.05"/></symbol>
+</svg>
+
+<script>
+  // Número de WhatsApp de Sitiar (código de país + área + número, sin espacios)
+  const WHATSAPP = "5493512481282";
+  const MENSAJE = "Hola Sitiar! Quiero consultar por una página web para mi negocio.";
+
+  const linkWA = (texto) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto || MENSAJE)}`;
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = linkWA(); a.target = "_blank"; a.rel = "noopener"; });
+  document.getElementById("anio").textContent = new Date().getFullYear();
+
+  // Borde del encabezado al bajar
+  const enc = document.getElementById("encabezado");
+  addEventListener("scroll", () => enc.classList.toggle("con-borde", scrollY > 8), { passive: true });
+
+  // Formulario → WhatsApp
+  document.getElementById("formulario").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    let texto = `Hola Sitiar! Soy ${v("f-nombre")}.\nMi negocio: ${v("f-negocio")}.\nNecesito: ${v("f-tipo")}.`;
+    if (v("f-mensaje")) texto += `\n${v("f-mensaje")}`;
+    window.open(linkWA(texto), "_blank");
+  });
+
+  // Navegador de la portada: escribe distintas direcciones y cambia la mini página
+  const ejemplos = [
+    { dominio: "tupanaderia.com.ar", nombre: "Tu panadería",       rubro: "Panes, facturas y tortas",  color: "#B4521F" },
+    { dominio: "tutaller.com.ar",    nombre: "Tu taller",          rubro: "Mecánica y service",        color: "#1F2A44" },
+    { dominio: "tuestudio.com.ar",   nombre: "Tu estudio contable", rubro: "Contabilidad e impuestos", color: "#2E6B5B" },
+    { dominio: "tunegocio.com.ar",   nombre: "Tu negocio",         rubro: "Lo que hagas, bien mostrado", color: "#2F3BD6" }
+  ];
+  const escrito = document.getElementById("escrito");
+  const mini = document.getElementById("mini");
+  const portada = document.getElementById("mini-portada");
+  const nombre = document.getElementById("mini-nombre");
+  const rubro = document.getElementById("mini-rubro");
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+
+  function mostrar(e){
+    nombre.textContent = e.nombre; rubro.textContent = e.rubro;
+    portada.style.setProperty("--mini-color", e.color);
+  }
+
+  async function ciclo(){
+    let i = 0;
+    while (true){
+      const e = ejemplos[i];
+      // borrar
+      for (let t = escrito.textContent.length; t >= 0; t--){ escrito.textContent = escrito.textContent.slice(0, t); await espera(28); }
+      mini.classList.add("cambiando");
+      // escribir
+      for (let t = 1; t <= e.dominio.length; t++){ escrito.textContent = e.dominio.slice(0, t); await espera(70); }
+      mostrar(e);
+      mini.classList.remove("cambiando");
+      await espera(e.dominio === "tunegocio.com.ar" ? 4200 : 2800);
+      i = (i + 1) % ejemplos.length;
+    }
+  }
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches){
+    mostrar(ejemplos[ejemplos.length - 1]);
+  } else {
+    mostrar(ejemplos[ejemplos.length - 1]);
+    setTimeout(ciclo, 1800);
+  }
+</script>
+</body>
+</html>
